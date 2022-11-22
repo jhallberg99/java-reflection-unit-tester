@@ -45,19 +45,12 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
 
     private String testMethods(Object instanceOfClass) throws IllegalAccessException, InvocationTargetException {
         Method[] classMethods = instanceOfClass.getClass().getDeclaredMethods();
-        Method setUpMethod = null;
-        Method tearDownMethod = null;
-        for (Method method : classMethods) {
-            if(method.getName().equals("setUp")) {
-                setUpMethod = method;
-            } else if(method.getName().equals("tearDown")){
-                tearDownMethod = method;
-            }
-        }
+        Method[] setAndTearMethods = new Method[2];
+        setAndTearMethods = findSetUpAndTearDownMethods(classMethods);
 
         int[] resultDistribution = new int[]{ 0, 0, 0 };
         for (Method method : classMethods) {
-            sendTestResult(instanceOfClass, setUpMethod, tearDownMethod, method, resultDistribution);
+            sendTestResult(instanceOfClass, setAndTearMethods, method, resultDistribution);
         }
         String summary = resultDistribution[0] + " tests succeeded\n"
                 + resultDistribution[1] + " tests failed\n"
@@ -66,23 +59,25 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
         return summary;
     }
 
-    private void findSetUpAndTearDownMethods(Method[] classMethods, Method setUpMethod, Method tearDownMethod){
+    private Method[] findSetUpAndTearDownMethods(Method[] classMethods){
+        Method[] setAndTearMethods = new Method[2];
         for (Method method : classMethods) {
             if(method.getName().equals("setUp")) {
-                setUpMethod = method;
+                setAndTearMethods[0] = method;
             } else if(method.getName().equals("tearDown")){
-                tearDownMethod = method;
+                setAndTearMethods[1] = method;
             }
         }
+        return setAndTearMethods;
     }
 
-    private void sendTestResult(Object instanceOfClass, Method setUpMethod, Method tearDownMethod, Method method, int[] resultDistribution) throws IllegalAccessException, InvocationTargetException {
+    private void sendTestResult(Object instanceOfClass, Method[] setAndTearMethods, Method method, int[] resultDistribution) throws IllegalAccessException, InvocationTargetException {
         String message;
         if(method.getName().startsWith("test")) {
             message = method.getName() + ": ";
 
-            if(setUpMethod != null) {
-                setUpMethod.invoke(instanceOfClass);
+            if(setAndTearMethods[0] != null) {
+                setAndTearMethods[0].invoke(instanceOfClass);
             }
 
             try {
@@ -98,8 +93,8 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
                 resultDistribution[2] += 1;
             }
 
-            if(tearDownMethod != null) {
-                tearDownMethod.invoke(instanceOfClass);
+            if(setAndTearMethods[1] != null) {
+                setAndTearMethods[1].invoke(instanceOfClass);
             }
             publish(message);
         }
