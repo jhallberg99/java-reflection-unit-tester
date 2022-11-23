@@ -45,16 +45,17 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
 
     private String testMethods(Object instanceOfClass) throws IllegalAccessException, InvocationTargetException {
         Method[] classMethods = instanceOfClass.getClass().getDeclaredMethods();
-        Method[] setAndTearMethods = new Method[2];
+        Method[] setAndTearMethods;
         setAndTearMethods = findSetUpAndTearDownMethods(classMethods);
 
         int[] resultDistribution = new int[]{ 0, 0, 0 };
         for (Method method : classMethods) {
             sendTestResult(instanceOfClass, setAndTearMethods, method, resultDistribution);
         }
-        String summary = resultDistribution[0] + " tests succeeded\n"
+        String summary = textFieldInput + " Test Result\n"
+                + resultDistribution[0] + " tests succeeded\n"
                 + resultDistribution[1] + " tests failed\n"
-                + resultDistribution[2] + " tests failed because of an exception\n";
+                + resultDistribution[2] + " tests failed because of an exception\n\n";
 
         return summary;
     }
@@ -68,6 +69,7 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
                 setAndTearMethods[1] = method;
             }
         }
+
         return setAndTearMethods;
     }
 
@@ -88,8 +90,8 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
                     message += "FAIL";
                     resultDistribution[1] += 1;
                 }
-            } catch (Exception e) {
-                message += "FAIL " + e.toString();
+            } catch (InvocationTargetException e) {
+                message += "FAIL " + e.getTargetException().getClass();
                 resultDistribution[2] += 1;
             }
 
@@ -105,6 +107,7 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
         for(String line:chunks) {
             activeTestTextArea.append(line + "\n");
         }
+        activeTestTextArea.append("\n");
     }
 
     @Override
