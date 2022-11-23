@@ -23,19 +23,19 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
             Object instanceOfClass = classToTest.newInstance();
 
             if (!TestClass.class.isAssignableFrom(classToTest)) {
-                String errorMsg = "Class does not implement the TestClass interface.";
+                String errorMsg = "Class does not implement the TestClass interface.\n";
                 System.out.println(errorMsg);
                 return errorMsg;
             }
 
             testSummary = testMethods(instanceOfClass);
 
-        } catch (ClassNotFoundException e) {
-            String errorMsg = "Class was not found.";
+        } catch (ClassNotFoundException | NoClassDefFoundError e) {
+            String errorMsg = "Class was not found.\n";
             System.out.println(errorMsg);
             return errorMsg;
         } catch (InstantiationException e){
-            String errorMsg = "Class instantiation failed, could lack nullary constructor.";
+            String errorMsg = "Class instantiation failed, could lack nullary constructor.\n";
             System.out.println(errorMsg);
             return errorMsg;
         }
@@ -51,7 +51,7 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
         for (Method method : classMethods) {
             sendMethodTestResult(instanceOfClass, setAndTearMethods, method, resultDistribution);
         }
-        String summary = textFieldInput + " Test Result\n"
+        String summary = textFieldInput + " End Results\n"
                 + resultDistribution[0] + " tests succeeded\n"
                 + resultDistribution[1] + " tests failed\n"
                 + resultDistribution[2] + " tests failed because of an exception\n\n";
@@ -95,7 +95,7 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
                 resultDistribution[2] += 1;
             }
 
-            if(setAndTearMethods[1] != null) {
+            if(setAndTearMethods[0] != null && setAndTearMethods[1] != null) {
                 setAndTearMethods[1].invoke(instanceOfClass);
             }
             publish(message);
