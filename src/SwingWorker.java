@@ -45,12 +45,11 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
 
     private String testMethods(Object instanceOfClass) throws IllegalAccessException, InvocationTargetException {
         Method[] classMethods = instanceOfClass.getClass().getDeclaredMethods();
-        Method[] setAndTearMethods;
-        setAndTearMethods = findSetUpAndTearDownMethods(classMethods);
+        Method[] setAndTearMethods = findSetUpAndTearDownMethods(classMethods);
 
         int[] resultDistribution = new int[]{ 0, 0, 0 };
         for (Method method : classMethods) {
-            sendTestResult(instanceOfClass, setAndTearMethods, method, resultDistribution);
+            sendMethodTestResult(instanceOfClass, setAndTearMethods, method, resultDistribution);
         }
         String summary = textFieldInput + " Test Result\n"
                 + resultDistribution[0] + " tests succeeded\n"
@@ -73,7 +72,8 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
         return setAndTearMethods;
     }
 
-    private void sendTestResult(Object instanceOfClass, Method[] setAndTearMethods, Method method, int[] resultDistribution) throws IllegalAccessException, InvocationTargetException {
+    private void sendMethodTestResult(Object instanceOfClass, Method[] setAndTearMethods, Method method,
+                                int[] resultDistribution) throws IllegalAccessException, InvocationTargetException {
         String message;
         if(method.getName().startsWith("test")) {
             message = method.getName() + ": ";
@@ -107,12 +107,12 @@ public class SwingWorker extends javax.swing.SwingWorker<String,String> {
         for(String line:chunks) {
             activeTestTextArea.append(line + "\n");
         }
-        activeTestTextArea.append("\n");
     }
 
     @Override
     protected void done() {
         try {
+            activeTestTextArea.append("\n");
             summaryTestTextArea.append(get());
         } catch (InterruptedException e) {
             e.printStackTrace();

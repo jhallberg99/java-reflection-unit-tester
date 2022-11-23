@@ -83,24 +83,16 @@ public class TestGUI {
     }
 
     private void setUpButtonListeners(){
-        runTestsBtn.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                SwingWorker worker = new SwingWorker(textField.getText(), activeTestsTextArea, summaryTestTextArea);
-                try {
-                    worker.execute();
-                } catch (Exception exception) {
-                    exception.printStackTrace();
-                }
+        runTestsBtn.addActionListener(actionEvent -> {
+            SwingWorker worker = new SwingWorker(textField.getText(), activeTestsTextArea, summaryTestTextArea);
+            try {
+                worker.execute();
+            } catch (Exception exception) {
+                exception.printStackTrace();
             }
         });
 
-        clearBtn.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                clearTexts();
-            }
-        });
+        clearBtn.addActionListener(actionEvent -> clearTexts());
     }
 
     private void clearTexts(){
