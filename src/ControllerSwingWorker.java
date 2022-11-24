@@ -4,12 +4,12 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-public class SwingWorker extends javax.swing.SwingWorker<String,String> {
+public class ControllerSwingWorker extends javax.swing.SwingWorker<String,String> {
     String textFieldInput;
     JTextArea activeTestText;
     JTextArea summaryTestText;
 
-    public SwingWorker(String textFieldInput, JTextArea activeTestText, JTextArea summaryTestText) {
+    public ControllerSwingWorker(String textFieldInput, JTextArea activeTestText, JTextArea summaryTestText) {
         this.textFieldInput = textFieldInput;
         this.activeTestText = activeTestText;
         this.summaryTestText = summaryTestText;

@@ -84,7 +84,7 @@ public class GUI {
 
     private void setUpButtonListeners(){
         runTestsBtn.addActionListener(actionEvent -> {
-            SwingWorker worker = new SwingWorker(textField.getText(), activeTestText, summaryTestText);
+            ControllerSwingWorker worker = new ControllerSwingWorker(textField.getText(), activeTestText, summaryTestText);
             try {
                 worker.execute();
             } catch (Exception exception) {
