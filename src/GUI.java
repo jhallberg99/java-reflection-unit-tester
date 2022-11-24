@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class TestGUI {
+public class GUI {
     private final JFrame frame;
 
     private JButton runTestsBtn;
@@ -9,11 +9,11 @@ public class TestGUI {
 
     private JTextField textField;
 
-    private JTextArea activeTestsTextArea;
-    private JTextArea summaryTestTextArea;
+    private JTextArea activeTestText;
+    private JTextArea summaryTestText;
 
-    public TestGUI() {
-        frame = new JFrame();
+    public GUI() {
+        frame = new JFrame("My Unit Tester");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         JPanel windowPanel = new JPanel(new BorderLayout());
@@ -56,16 +56,18 @@ public class TestGUI {
         JPanel middlePanel = new JPanel();
         middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.PAGE_AXIS));
 
-        activeTestsTextArea = new JTextArea();
-        activeTestsTextArea.setLineWrap(true);
-        activeTestsTextArea.setBorder(BorderFactory.createTitledBorder("Running tests"));
+        activeTestText = new JTextArea();
+        activeTestText.setEditable(false);
+        activeTestText.setLineWrap(true);
+        activeTestText.setBorder(BorderFactory.createTitledBorder("Running tests"));
 
-        summaryTestTextArea = new JTextArea();
-        summaryTestTextArea.setLineWrap(true);
-        summaryTestTextArea.setBorder(BorderFactory.createTitledBorder("Summary of tests"));
+        summaryTestText = new JTextArea();
+        summaryTestText.setEditable(false);
+        summaryTestText.setLineWrap(true);
+        summaryTestText.setBorder(BorderFactory.createTitledBorder("Summary of tests"));
 
-        middlePanel.add(activeTestsTextArea);
-        middlePanel.add(summaryTestTextArea);
+        middlePanel.add(activeTestText);
+        middlePanel.add(summaryTestText);
 
         return middlePanel;
     }
@@ -82,7 +84,7 @@ public class TestGUI {
 
     private void setUpButtonListeners(){
         runTestsBtn.addActionListener(actionEvent -> {
-            SwingWorker worker = new SwingWorker(textField.getText(), activeTestsTextArea, summaryTestTextArea);
+            SwingWorker worker = new SwingWorker(textField.getText(), activeTestText, summaryTestText);
             try {
                 worker.execute();
             } catch (Exception exception) {
@@ -95,7 +97,7 @@ public class TestGUI {
 
     private void clearTexts(){
         textField.setText("");
-        activeTestsTextArea.setText("");
-        summaryTestTextArea.setText("");
+        activeTestText.setText("");
+        summaryTestText.setText("");
     }
 }
