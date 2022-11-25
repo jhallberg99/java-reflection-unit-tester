@@ -4,22 +4,22 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-public class ControllerSwingWorker extends javax.swing.SwingWorker<String,String> {
-    String textFieldInput;
-    JTextArea activeTestText;
-    JTextArea summaryTestText;
+public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
+    JTextField textFieldInput;
+    JTextArea displayTextArea;
 
-    public ControllerSwingWorker(String textFieldInput, JTextArea activeTestText, JTextArea summaryTestText) {
+
+    public ThreadTestRunner(JTextField textFieldInput, JTextArea displayTextArea) {
         this.textFieldInput = textFieldInput;
-        this.activeTestText = activeTestText;
-        this.summaryTestText = summaryTestText;
+        this.displayTextArea = displayTextArea;
     }
 
-    @Override
+
+        @Override
     protected String doInBackground() {
         String testSummary;
         try {
-            Class <?> classToTest = Class.forName(textFieldInput);
+            Class <?> classToTest = Class.forName(textFieldInput.getText());
             Object instanceOfClass = classToTest.newInstance();
 
             if (!TestClass.class.isAssignableFrom(classToTest)) {
@@ -94,7 +94,7 @@ public class ControllerSwingWorker extends javax.swing.SwingWorker<String,String
     }
 
     private String getResultSummary(int[] resultDistribution) {
-        return textFieldInput + " End Results\n"
+        return "\n" + textFieldInput.getText() + " Result Summary\n"
                 + resultDistribution[0] + " tests succeeded\n"
                 + resultDistribution[1] + " tests failed\n"
                 + resultDistribution[2] + " tests failed because of an exception\n\n";
@@ -103,19 +103,19 @@ public class ControllerSwingWorker extends javax.swing.SwingWorker<String,String
     @Override
     protected void process(List<String> chunks) {
         for(String line:chunks) {
-            activeTestText.append(line + "\n");
+            displayTextArea.append(line + "\n");
         }
     }
 
     @Override
     protected void done() {
         try {
-            activeTestText.append("\n");
-            summaryTestText.append(get());
+            displayTextArea.append(get());
         } catch (InterruptedException e) {
-            summaryTestText.append("Current thread was interrupted while waiting. Please try again!");
+            displayTextArea.append("Current thread was interrupted while waiting. Please try again!\n");
+
         } catch (ExecutionException e) {
-            summaryTestText.append("Exception was thrown. Cause: " + e.getCause() + "Please try again!");
+            displayTextArea.append("Exception was thrown. Cause: " + e.getCause() + "Please try again!\n");
         }
     }
 }

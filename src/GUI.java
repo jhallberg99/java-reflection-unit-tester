@@ -1,35 +1,35 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class GUI {
     private final JFrame frame;
 
+    ActionListener runTestActionListener;
+
+    private JScrollPane scroll;
+
     private JButton runTestsBtn;
     private JButton clearBtn;
 
-    private JTextField textField;
+    private JTextField inputTextField;
 
-    private JTextArea activeTestText;
-    private JTextArea summaryTestText;
+    private JTextArea displayTextArea;
 
-    public GUI() {
+    public GUI(ActionListener actionListener) {
         frame = new JFrame("My Unit Tester");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel windowPanel = new JPanel(new BorderLayout());
+        this.runTestActionListener = actionListener;
+
         JPanel upperPanel = buildUpperPanel();
         JPanel middlePanel = buildMiddlePanel();
         JPanel lowerPanel = buildLowerPanel();
 
-        windowPanel.add(upperPanel, BorderLayout.NORTH);
-        windowPanel.add(middlePanel, BorderLayout.CENTER);
-        windowPanel.add(lowerPanel, BorderLayout.SOUTH);
-
-        JScrollPane scroll = new JScrollPane(windowPanel);
-        //scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        frame.add(upperPanel, BorderLayout.NORTH);
+        frame.add(middlePanel, BorderLayout.CENTER);
+        frame.add(lowerPanel, BorderLayout.SOUTH);
         frame.add(scroll);
-
-        setUpButtonListeners();
 
         frame.pack();
     }
@@ -42,11 +42,13 @@ public class GUI {
     private JPanel buildUpperPanel() {
         JPanel upperPanel = new JPanel();
 
-        textField = new JTextField();
-        textField.setPreferredSize(new Dimension(400,20));
-        upperPanel.add(textField);
+        inputTextField = new JTextField();
+        inputTextField.setPreferredSize(new Dimension(400,20));
+        inputTextField.addActionListener(runTestActionListener);
+        upperPanel.add(inputTextField);
 
         runTestsBtn = new JButton("Run Tests");
+        runTestsBtn.addActionListener(runTestActionListener);
         upperPanel.add(runTestsBtn);
 
         return upperPanel;
@@ -56,18 +58,13 @@ public class GUI {
         JPanel middlePanel = new JPanel();
         middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.PAGE_AXIS));
 
-        activeTestText = new JTextArea();
-        activeTestText.setEditable(false);
-        activeTestText.setLineWrap(true);
-        activeTestText.setBorder(BorderFactory.createTitledBorder("Running tests"));
+        displayTextArea = new JTextArea();
+        displayTextArea.setEditable(false);
+        displayTextArea.setLineWrap(true);
+        displayTextArea.setBorder(BorderFactory.createTitledBorder("Test Results"));
+        middlePanel.add(displayTextArea);
 
-        summaryTestText = new JTextArea();
-        summaryTestText.setEditable(false);
-        summaryTestText.setLineWrap(true);
-        summaryTestText.setBorder(BorderFactory.createTitledBorder("Summary of tests"));
-
-        middlePanel.add(activeTestText);
-        middlePanel.add(summaryTestText);
+        scroll = new JScrollPane(displayTextArea);
 
         return middlePanel;
     }
@@ -76,28 +73,23 @@ public class GUI {
         JPanel lowerPanel = new JPanel();
 
         clearBtn = new JButton("Clear");
+        clearBtn.addActionListener(actionEvent -> clearTexts());
 
         lowerPanel.add(clearBtn);
 
         return lowerPanel;
     }
 
-    private void setUpButtonListeners(){
-        runTestsBtn.addActionListener(actionEvent -> {
-            ControllerSwingWorker worker = new ControllerSwingWorker(textField.getText(), activeTestText, summaryTestText);
-            try {
-                worker.execute();
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
-        });
-
-        clearBtn.addActionListener(actionEvent -> clearTexts());
+    private void clearTexts(){
+        inputTextField.setText("");
+        displayTextArea.setText("");
     }
 
-    private void clearTexts(){
-        textField.setText("");
-        activeTestText.setText("");
-        summaryTestText.setText("");
+    public JTextField getInputTextField() {
+        return inputTextField;
+    }
+
+    public JTextArea getDisplayTextArea() {
+        return displayTextArea;
     }
 }
