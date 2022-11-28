@@ -15,7 +15,7 @@ public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
     }
 
 
-        @Override
+    @Override
     protected String doInBackground() {
         String testSummary;
         try {
