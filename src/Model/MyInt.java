@@ -1,3 +1,5 @@
+package Model;
+
 public class MyInt {
 	private int val;
 	public MyInt() {

@@ -1,3 +1,7 @@
+package Controller;
+
+import se.umu.cs.unittest.TestClass;
+
 import javax.swing.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

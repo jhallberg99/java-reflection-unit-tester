@@ -1,3 +1,7 @@
+package Controller;
+
+import View.GUI;
+
 import javax.swing.*;
 
 public class Controller {
@@ -11,7 +15,6 @@ public class Controller {
     }
 
     private void startTestThread() {
-        new ThreadTestRunner(unitTesterGUI.getInputTextField(),
-                unitTesterGUI.getDisplayTextArea()).execute();
+        new ThreadTestRunner(unitTesterGUI.getInputTextField(), unitTesterGUI.getDisplayTextArea()).execute();
     }
 }

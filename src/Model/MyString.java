@@ -1,3 +1,5 @@
+package Model;
+
 public class MyString {
     private String text;
 
