@@ -1,21 +1,21 @@
 package Model;
 
 public class MyString {
-    private String text;
+    private String string;
 
-    public MyString(String text){
-        this.text = text;
+    public MyString(String string){
+        this.string = string;
     }
 
     public void suffixString(String suffix){
-        text += suffix;
+        string += suffix;
     }
 
     public void prefixString(String prefix){
-        text = prefix + text;
+        string = prefix + string;
     }
 
-    public String getText(){
-        return  text;
+    public String getString(){
+        return string;
     }
 }

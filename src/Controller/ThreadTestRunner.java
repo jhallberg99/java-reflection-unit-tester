@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
-    JTextField textFieldInput;
-    JTextArea displayTextArea;
+    private JTextField textFieldInput;
+    private JTextArea displayTextArea;
 
 
     public ThreadTestRunner(JTextField textFieldInput, JTextArea displayTextArea) {

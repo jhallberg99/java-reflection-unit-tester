@@ -11,7 +11,7 @@ public class Test2 implements TestClass {
     //Test that should succeed.
     public boolean testInitialisation(){
         myString = new MyString("ipsum");
-        return myString.getText().equals("ipsum");
+        return myString.getString().equals("ipsum");
     }
 
     //Test that should succeed.
@@ -19,7 +19,7 @@ public class Test2 implements TestClass {
         myString = new MyString("ipsum");
         myString.suffixString(" dolor sit amet");
 
-        return myString.getText().equals("ipsum dolor sit amet");
+        return myString.getString().equals("ipsum dolor sit amet");
     }
 
     //Test that should succeed,
@@ -27,7 +27,7 @@ public class Test2 implements TestClass {
         myString = new MyString("ipsum");
         myString.prefixString("Lorem ");
 
-        return myString.getText().equals("Lorem ipsum");
+        return myString.getString().equals("Lorem ipsum");
     }
 
     //Test that should fail.
@@ -35,7 +35,7 @@ public class Test2 implements TestClass {
         myString = new MyString("ipsum");
         myString.prefixString("Lorem ");
 
-        return myString.getText().equals("Lorem ipsum dolor sit amet");
+        return myString.getString().equals("Lorem ipsum dolor sit amet");
     }
 
     //Test that should fail because of an exception.

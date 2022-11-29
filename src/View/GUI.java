@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 public class GUI {
     private final JFrame frame;
 
-    ActionListener runTestActionListener;
+    private ActionListener runTestActionListener;
 
     private JScrollPane scroll;
 
@@ -38,7 +38,7 @@ public class GUI {
 
     public void show() {
         frame.setVisible(true);
-        frame.setSize(800,600);
+        frame.setSize(600,400);
     }
 
     private JPanel buildUpperPanel() {
@@ -85,13 +85,5 @@ public class GUI {
     private void clearTexts(){
         inputTextField.setText("");
         displayTextArea.setText("");
-    }
-
-    public JTextField getInputTextField() {
-        return inputTextField;
-    }
-
-    public JTextArea getDisplayTextArea() {
-        return displayTextArea;
     }
 }
