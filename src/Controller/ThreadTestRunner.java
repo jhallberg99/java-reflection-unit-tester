@@ -27,16 +27,16 @@ public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
             Object instanceOfClass = classToTest.newInstance();
 
             if (!TestClass.class.isAssignableFrom(classToTest)) {
-                return "Class does not implement the TestClass interface.\n";
+                return textFieldInput.getText() + " class does not implement the TestClass interface.\n\n";
             }
 
             testSummary = runTests(instanceOfClass);
         } catch (ClassNotFoundException | NoClassDefFoundError e) {
-            return "Class was not found.\n";
+            return textFieldInput.getText() + " class was not found.\n\n";
         } catch (InstantiationException e){
-            return "Class instantiation failed, could lack nullary constructor.\n";
+            return "Class instantiation failed, could lack nullary constructor.\n\n";
         } catch (IllegalAccessException e) {
-            return "Could not create instance of class\n";
+            return "Could not create instance of class\n\n";
         }
 
         return testSummary;

@@ -86,4 +86,12 @@ public class GUI {
         inputTextField.setText("");
         displayTextArea.setText("");
     }
+
+    public JTextField getInputTextField() {
+        return inputTextField;
+    }
+
+    public JTextArea getDisplayTextArea() {
+        return displayTextArea;
+    }
 }
