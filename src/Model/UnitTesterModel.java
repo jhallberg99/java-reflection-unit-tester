@@ -1,4 +1,4 @@
-/**
+/*
  * Class: UnitTesterModel - A model running test methods for a class using Reflection.
  * Version: 1.0
  * @author Jacob Hållberg (ens19jbg)
@@ -8,7 +8,7 @@ package Model;
 import se.umu.cs.unittest.TestClass;
 
 import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;;
+import java.lang.reflect.Method;
 
 public class UnitTesterModel {
     private String className;

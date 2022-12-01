@@ -1,4 +1,4 @@
-/**
+/*
  * Class: UnitTesterGUI - A Graphical User Interface for a unit tester.
  * Version: 1.0
  * @author Jacob Hållberg (ens19jbg)

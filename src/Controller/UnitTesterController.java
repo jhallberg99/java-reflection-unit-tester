@@ -1,4 +1,4 @@
-/**
+/*
  * Class: UnitTesterController - A controller handling the data exchange between a model and a view for a unit tester.
  * Version: 1.0
  * @author Jacob Hållberg (ens19jbg)
