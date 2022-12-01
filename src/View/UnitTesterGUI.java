@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class GUI {
+public class UnitTesterGUI {
     private final JFrame frame;
 
     private ActionListener runTestActionListener;
@@ -18,7 +18,7 @@ public class GUI {
 
     private JTextArea displayTextArea;
 
-    public GUI(ActionListener actionListener) {
+    public UnitTesterGUI(ActionListener actionListener) {
         frame = new JFrame("My Unit Tester");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 

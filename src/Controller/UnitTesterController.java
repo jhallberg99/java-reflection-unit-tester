@@ -1,17 +1,17 @@
 package Controller;
 
 import Model.UnitTesterModel;
-import View.GUI;
+import View.UnitTesterGUI;
 
 import javax.swing.*;
 import java.util.concurrent.ExecutionException;
 
 public class UnitTesterController {
-    private GUI unitTesterGUI;
+    private UnitTesterGUI unitTesterGUI;
 
     public UnitTesterController(){
         SwingUtilities.invokeLater( () -> {
-            unitTesterGUI = new GUI(actionEvent -> startTestThread());
+            unitTesterGUI = new UnitTesterGUI(actionEvent -> startTestThread());
             unitTesterGUI.show();
         });
     }
