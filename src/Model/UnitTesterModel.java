@@ -5,12 +5,12 @@ import se.umu.cs.unittest.TestClass;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;;
 
-public class Model {
+public class UnitTesterModel {
     private String className;
     private String testResult = "";
 
 
-    public Model(String className) {
+    public UnitTesterModel(String className) {
         this.className = className;
     }
 

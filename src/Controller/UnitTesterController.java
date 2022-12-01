@@ -1,15 +1,15 @@
 package Controller;
 
-import Model.Model;
+import Model.UnitTesterModel;
 import View.GUI;
 
 import javax.swing.*;
 import java.util.concurrent.ExecutionException;
 
-public class Controller {
+public class UnitTesterController {
     private GUI unitTesterGUI;
 
-    public Controller(){
+    public UnitTesterController(){
         SwingUtilities.invokeLater( () -> {
             unitTesterGUI = new GUI(actionEvent -> startTestThread());
             unitTesterGUI.show();
@@ -20,7 +20,7 @@ public class Controller {
         new SwingWorker<String, String>() {
             @Override
             protected String doInBackground() {
-                Model model = new Model(unitTesterGUI.getInputTextFieldString());
+                UnitTesterModel model = new UnitTesterModel(unitTesterGUI.getInputTextFieldString());
                 return model.testClass();
             }
 

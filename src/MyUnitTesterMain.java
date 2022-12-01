@@ -6,11 +6,11 @@
  * Version info:
  */
 
-import Controller.Controller;
+import Controller.UnitTesterController;
 
 public class MyUnitTesterMain {
 
     public static void main(String[] args) {
-        new Controller();
+        new UnitTesterController();
     }
 }
