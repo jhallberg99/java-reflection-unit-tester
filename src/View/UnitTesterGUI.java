@@ -1,3 +1,8 @@
+/**
+ * Class: UnitTesterGUI - A Graphical User Interface for a unit tester.
+ * Version: 1.0
+ * @author Jacob Hållberg (ens19jbg)
+ */
 package View;
 
 import javax.swing.*;
@@ -18,11 +23,15 @@ public class UnitTesterGUI {
 
     private JTextArea displayTextArea;
 
-    public UnitTesterGUI(ActionListener actionListener) {
+    /**
+     * Constructs the GUI for a unit tester.
+     * @param runTestsActionListener - ActionListener which runs the tests.
+     */
+    public UnitTesterGUI(ActionListener runTestsActionListener) {
         frame = new JFrame("My Unit Tester");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        this.runTestActionListener = actionListener;
+        this.runTestActionListener = runTestsActionListener;
 
         JPanel upperPanel = buildUpperPanel();
         JPanel middlePanel = buildMiddlePanel();
@@ -36,11 +45,18 @@ public class UnitTesterGUI {
         frame.pack();
     }
 
+    /**
+     * Sets the frame to visible.
+     */
     public void show() {
         frame.setVisible(true);
         frame.setSize(600,400);
     }
 
+    /**
+     * Creates a panel containing an input text field and a run button for existing test classes.
+     * @return JPanel - The panel which is to be placed at the top of the screen.
+     */
     private JPanel buildUpperPanel() {
         JPanel upperPanel = new JPanel();
 
@@ -56,6 +72,10 @@ public class UnitTesterGUI {
         return upperPanel;
     }
 
+    /**
+     * Creates a panel containing a text area which will be used to display test results.
+     * @return JPanel - The panel which is to be placed at the center of the screen.
+     */
     private JPanel buildMiddlePanel() {
         JPanel middlePanel = new JPanel();
         middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.PAGE_AXIS));
@@ -71,6 +91,10 @@ public class UnitTesterGUI {
         return middlePanel;
     }
 
+    /**
+     * Creates a panel containing a clear button intended to be used to clear the GUI of added text.
+     * @return JPanel - The panel which is to be placed at the bottom of the screen.
+     */
     private JPanel buildLowerPanel() {
         JPanel lowerPanel = new JPanel();
 
@@ -82,15 +106,25 @@ public class UnitTesterGUI {
         return lowerPanel;
     }
 
+    /**
+     * Removes the text from the text field and text area.
+     */
     private void clearTexts(){
         inputTextField.setText("");
         displayTextArea.setText("");
     }
 
+    /**
+     * Getter for the text in the text field.
+     * @return String - The content of the text field
+     */
     public String getInputTextFieldString() {
         return inputTextField.getText();
     }
 
+    /**
+     * Setter for the text in the text area.
+     */
     public void setDisplayTextArea(String text) {
         displayTextArea.setText(text);
     }

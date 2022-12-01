@@ -1,3 +1,8 @@
+/**
+ * Class: UnitTesterController - A controller handling the data exchange between a model and a view for a unit tester.
+ * Version: 1.0
+ * @author Jacob Hållberg (ens19jbg)
+ */
 package Controller;
 
 import Model.UnitTesterModel;
@@ -9,6 +14,9 @@ import java.util.concurrent.ExecutionException;
 public class UnitTesterController {
     private UnitTesterGUI unitTesterGUI;
 
+    /**
+     * Constructs controller, sets up GUI to invoke on the EDT.
+     */
     public UnitTesterController(){
         SwingUtilities.invokeLater( () -> {
             unitTesterGUI = new UnitTesterGUI(actionEvent -> startTestThread());
@@ -16,6 +24,10 @@ public class UnitTesterController {
         });
     }
 
+    /**
+     * Implements a SwingWorker thread that creates model which performs
+     * and returns the result of a test class.
+     */
     private void startTestThread() {
         new SwingWorker<String, String>() {
             @Override
