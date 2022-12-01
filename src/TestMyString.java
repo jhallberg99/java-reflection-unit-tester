@@ -1,10 +1,10 @@
 import Model.MyString;
 import se.umu.cs.unittest.TestClass;
 
-public class Test2 implements TestClass {
+public class TestMyString implements TestClass {
     private MyString myString;
 
-    public Test2(){
+    public TestMyString(){
         myString = new MyString("ipsum");
     }
 
@@ -42,6 +42,16 @@ public class Test2 implements TestClass {
     public boolean testFailingByException(){
         myString = null;
         myString.suffixString("exception");
+        return true;
+    }
+
+    //Test that inaccessible method.
+    private boolean testInaccessibleMethod(){
+        return true;
+    }
+
+    // Should not run on MyUnitTester since name does not start with test.
+    public boolean aFunction(){
         return true;
     }
 }

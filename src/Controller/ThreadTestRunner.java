@@ -23,6 +23,8 @@ public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
     protected String doInBackground() {
         String testSummary;
         try {
+            displayTextArea.setText("");
+
             Class <?> classToTest = Class.forName(textFieldInput.getText());
             Object instanceOfClass = classToTest.newInstance();
 
@@ -78,7 +80,7 @@ public class ThreadTestRunner extends javax.swing.SwingWorker<String,String> {
             result += "FAIL " + e.getTargetException().getClass();
             resultDistribution[2] += 1;
         } catch (IllegalAccessException e){
-            result += "Test Method or possible setUp/tearDown method is inaccessible";
+            result += "Test method or possible setUp/tearDown method is inaccessible";
         }
         
         return result;
