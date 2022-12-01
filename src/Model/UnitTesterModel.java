@@ -64,8 +64,7 @@ public class UnitTesterModel {
                 testResult += getMethodResult(instanceOfClass, method, setAndTearMethods, resultDistribution) + "\n";
             }
         }
-
-        testResult += addSummaryToTestResult(resultDistribution);
+        addSummaryToTestResult(resultDistribution);
     }
 
     /**
@@ -124,13 +123,12 @@ public class UnitTesterModel {
     }
 
     /**
-     * Configures a test summary string depicting the result distribution.
+     * Configures a test summary string depicting the result distribution and adds it to testResult.
      * @param resultDistribution -  Array with the results distribution consisting of passed tests on
      *                           index 0, failed tests on index 1 and failed tests by exception on index 2.
-     * @return String - The summary of the results.
      */
-    private String addSummaryToTestResult(int[] resultDistribution) {
-        return "\n" + className + " Result Summary\n"
+    private void addSummaryToTestResult(int[] resultDistribution) {
+        testResult += "\n" + className + " Result Summary\n"
                 + resultDistribution[0] + " tests succeeded\n"
                 + resultDistribution[1] + " tests failed\n"
                 + resultDistribution[2] + " tests failed because of an exception\n\n";

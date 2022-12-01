@@ -10,7 +10,7 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class UnitTesterGUI {
-    private final JFrame frame;
+    private JFrame frame;
 
     private ActionListener runTestActionListener;
 
