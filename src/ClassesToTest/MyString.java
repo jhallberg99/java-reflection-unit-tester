@@ -1,4 +1,4 @@
-package Model;
+package ClassesToTest;
 
 public class MyString {
     private String string;

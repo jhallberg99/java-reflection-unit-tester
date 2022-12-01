@@ -1,4 +1,4 @@
-import Model.MyInt;
+import ClassesToTest.MyInt;
 import se.umu.cs.unittest.TestClass;
 
 public class Test3 implements TestClass {

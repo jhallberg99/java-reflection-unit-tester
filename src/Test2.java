@@ -1,5 +1,4 @@
-import Model.MyInt;
-import se.umu.cs.unittest.TestClass;
+import ClassesToTest.MyInt;
 
 public class Test2 {
 	private MyInt myInt;
