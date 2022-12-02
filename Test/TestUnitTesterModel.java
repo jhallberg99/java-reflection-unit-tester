@@ -4,13 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestUnitTesterModel {
     @Test
-    public void testCorrectClass() {
-        UnitTesterModel model = new UnitTesterModel("Test1");
-        String result = model.testClass();
-        assertTrue(result.contains("Test1 Result Summary"));
-    }
-
-    @Test
     public void testNrOfPassedTests() {
         UnitTesterModel model = new UnitTesterModel("Test1");
         String result = model.testClass();

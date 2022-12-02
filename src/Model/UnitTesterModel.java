@@ -1,5 +1,7 @@
 /*
- * Class: UnitTesterModel - A model running test methods for a class using Reflection.
+ * Class: UnitTesterModel - A model using Reflection. Responsible for searching for a test
+ *                          class, ensuring that it is correctly implemented and finally run
+ *                          the tests and compose a result.
  * Version: 1.0
  * @author Jacob Hållberg (ens19jbg)
  */
