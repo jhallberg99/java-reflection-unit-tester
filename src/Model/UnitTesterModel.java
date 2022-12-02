@@ -7,7 +7,7 @@
  */
 package Model;
 
-import se.umu.cs.unittest.TestClass;
+import Interface.TestClass;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

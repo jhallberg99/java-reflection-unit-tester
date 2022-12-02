@@ -1,4 +1,4 @@
-package se.umu.cs.unittest;
+package Interface;
 
 public interface TestClass {
 

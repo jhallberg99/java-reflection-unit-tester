@@ -1,5 +1,5 @@
 import ClassesToTest.MyInt;
-import se.umu.cs.unittest.TestClass;
+import Interface.TestClass;
 
 public class Test3 implements TestClass {
 	private MyInt myInt;
